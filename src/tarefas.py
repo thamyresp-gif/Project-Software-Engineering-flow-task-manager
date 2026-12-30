@@ -38,3 +38,24 @@ def listar_tarefas(status=None):
             filtradas.append(tarefa)
 
     return filtradas 
+
+def editar_tarefa(id_tarefa, titulo=None, descricao=None):
+    """Altera o titulo e/ou a descrição de uma tarefa."""
+
+    for tarefa in tarefas:                  # olha uma tarefa por vez
+        if tarefa["id"] == id_tarefa:       # é a que eu procuro?
+
+            if titulo is not None:
+                tarefa["titulo"] = titulo
+
+            if descricao is not None:
+                tarefa["descricao"] = descricao
+
+            return tarefa
+
+    raise ValueError("Tarefa não encontrada!")
+    
+
+
+          
+    

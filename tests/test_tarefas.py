@@ -1,7 +1,7 @@
 
 import pytest
 
-from src.tarefas import criar_tarefa, listar_tarefas, tarefas
+from src.tarefas import criar_tarefa, editar_tarefa, listar_tarefas, tarefas
 
 
 def test_criar_tarefa_comeca_em_to_do():
@@ -30,3 +30,19 @@ def test_listar_tarefas_filtra_por_status():
     concluida["status"] = "Done"
 
     assert listar_tarefas("Done") == [concluida]
+
+def test_editar_tarefa_muda_o_titulo():
+    tarefas.clear()
+    tarefa = criar_tarefa("Estudar", "Capítulo 1")
+
+    editar_tarefa(tarefa["id"], titulo="Revisar")
+
+    assert tarefa["titulo"] == "Revisar"
+    assert tarefa["descricao"] == "Capítulo 1"
+
+
+def test_editar_tarefa_inexistente_gera_erro():
+    tarefas.clear()
+
+    with pytest.raises(ValueError):
+        editar_tarefa(99, titulo="Nada")
