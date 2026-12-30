@@ -56,8 +56,7 @@ def editar_tarefa(id_tarefa, titulo=None, descricao=None):
     raise ValueError("Tarefa não encontrada!")
 
 
-def concluir_tarefa(id_tarefa):
-     """Marca uma tarefa como concluída"""
+
      
 
 
