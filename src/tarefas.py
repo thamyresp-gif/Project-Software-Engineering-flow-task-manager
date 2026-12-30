@@ -1,4 +1,5 @@
 
+
 tarefas = []
 
 
@@ -8,7 +9,6 @@ def criar_tarefa(titulo, descricao=""):
 #Tem que ter um titulo
     if not titulo.strip():
         raise ValueError("O titulo é obrigatório!")
-
 
 
 # montar um dicionário
@@ -24,7 +24,6 @@ def criar_tarefa(titulo, descricao=""):
     return tarefa
 
 
-
 def listar_tarefas(status=None):
     """Retornar todas as tarefas ou só as de um status."""
 
@@ -38,6 +37,7 @@ def listar_tarefas(status=None):
             filtradas.append(tarefa)
 
     return filtradas 
+
 
 def editar_tarefa(id_tarefa, titulo=None, descricao=None):
     """Altera o titulo e/ou a descrição de uma tarefa."""
@@ -56,6 +56,14 @@ def editar_tarefa(id_tarefa, titulo=None, descricao=None):
     raise ValueError("Tarefa não encontrada!")
     
 
+def concluir_tarefa(id_tarefa):
+    """Marca uma tarefa como concluída."""
 
-          
+    for tarefa in tarefas:
+        if tarefa["id"] == id_tarefa:
+            tarefa["status"] = "Done"
+
+            return tarefa
+        
+    raise ValueError("Tarefa não encontrada!")
     
