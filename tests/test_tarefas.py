@@ -1,7 +1,7 @@
 
 import pytest
 
-from src.tarefas import concluir_tarefa, criar_tarefa, editar_tarefa, listar_tarefas, tarefas
+from src.tarefas import concluir_tarefa, criar_tarefa, editar_tarefa, excluir_tarefa, listar_tarefas, tarefas
 
 def test_criar_tarefa_comeca_em_to_do():
     tarefa = criar_tarefa("Estudar Python")
