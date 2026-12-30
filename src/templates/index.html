@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>TechFlow Task Manager</title>
+</head>
+<body>
+    <h1>TechFlow Task Manager</h1>
+
+    <ul>
+        {% for tarefa in tarefas %}
+            <li>{{ tarefa["titulo"] }} - {{ tarefa["status"] }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

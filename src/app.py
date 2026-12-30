@@ -1,5 +1,5 @@
 
-from flask import Flask
+from flask import Flask, render_template
 
 from src.tarefas import criar_tarefa, listar_tarefas
 
@@ -10,7 +10,7 @@ criar_tarefa("Estudar Flask")
 
 @app.route("/")
 def inicio():
-    return "TechnFlow Task Maneger"
+    return render_template("index.html", tarefas=listar_tarefas())
 
 
 @app.route("/tarefas")
