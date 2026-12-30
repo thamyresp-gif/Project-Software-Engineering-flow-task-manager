@@ -54,3 +54,19 @@ def test_concluir_tarefa_muda_status_para_done():
     concluir_tarefa(tarefa["id"])
 
     assert tarefa["status"] == "Done"
+
+
+def test_excluir_tarefa_remove_da_lista():
+    tarefas.clear()
+    tarefa = criar_tarefa("Estudar")
+
+    excluir_tarefa(tarefa["id"])
+
+    assert listar_tarefas() == []
+
+
+def test_excluir_tarefa_inexistente_gera_erro():
+    tarefas.clear()
+
+    with pytest.raises(ValueError):
+        excluir_tarefa(99)
