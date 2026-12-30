@@ -20,7 +20,7 @@ def criar_tarefa(titulo, descricao=""):
 
 # montar um dicionário
     tarefa = {
-     "id": len(tarefas) +1,
+     "id": maior_id +1,
      "titulo": titulo,
      "descricao": descricao,
      "status": "To Do"
