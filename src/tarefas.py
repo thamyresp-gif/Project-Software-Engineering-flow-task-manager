@@ -10,6 +10,13 @@ def criar_tarefa(titulo, descricao=""):
     if not titulo.strip():
         raise ValueError("O titulo é obrigatório!")
 
+    maior_id = 0
+
+    for tarefa in tarefas:
+        if tarefa["id"] > maior_id:
+            maior_id = tarefa["id"]
+
+
 
 # montar um dicionário
     tarefa = {
@@ -75,7 +82,9 @@ def excluir_tarefa(id_tarefa):
         if tarefa["id"] == id_tarefa:
 
             tarefas.remove(tarefa)
-            
+
             return tarefa
 
     raise ValueError("Tarefa não encontrada")        
+
+

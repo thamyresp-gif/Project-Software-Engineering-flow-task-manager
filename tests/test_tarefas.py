@@ -70,3 +70,14 @@ def test_excluir_tarefa_inexistente_gera_erro():
 
     with pytest.raises(ValueError):
         excluir_tarefa(99)
+
+
+def test_criar_tarefa_apos_excluir_nao_repete_id():
+    tarefas.clear()
+    primeira = criar_tarefa("Estudar")
+    segunda = criar_tarefa("Revisar")
+
+    excluir_tarefa(primeira["id"])
+    terceira = criar_tarefa("Entregar")
+
+    assert terceira["id"] != segunda["id"]
