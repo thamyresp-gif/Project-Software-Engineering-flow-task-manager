@@ -29,7 +29,7 @@ def listar_tarefas(status=None):
     """Retornar todas as tarefas ou só as de um status."""
 
     if status is None:
-        return status
+        return tarefas
 
     filtradas = []
 
