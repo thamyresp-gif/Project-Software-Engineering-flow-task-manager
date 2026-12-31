@@ -3,6 +3,7 @@ import pytest
 
 from src.tarefas import concluir_tarefa, criar_tarefa, editar_tarefa, excluir_tarefa, listar_tarefas, tarefas
 
+
 def test_criar_tarefa_comeca_em_to_do():
     tarefa = criar_tarefa("Estudar Python")
 
@@ -29,6 +30,7 @@ def test_listar_tarefas_filtra_por_status():
     concluida["status"] = "Done"
 
     assert listar_tarefas("Done") == [concluida]
+
 
 def test_editar_tarefa_muda_o_titulo():
     tarefas.clear()

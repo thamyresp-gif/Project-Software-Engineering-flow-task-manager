@@ -14,7 +14,7 @@ def inicio():
 
 
 @app.route("/tarefas")
-def ver_tarefas ():
+def ver_tarefas():
     return listar_tarefas()
 
 
