@@ -6,7 +6,15 @@
     <title>TechFlow Task Manager</title>
 </head>
 <body>
+    
     <h1>TechFlow Task Manager</h1>
+
+      <form action="/criar" method="post">
+        <input type="text" name="titulo" placeholder="Nova tarefa" required>
+        <button type="submit">Adicionar</button>
+
+    </form>
+
 
     <ul>
         {% for tarefa in tarefas %}

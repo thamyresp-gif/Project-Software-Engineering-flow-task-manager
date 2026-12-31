@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template
+from flask import Flask, redirect, render_template, request
 
 from src.tarefas import criar_tarefa, listar_tarefas
 
@@ -16,3 +16,10 @@ def inicio():
 @app.route("/tarefas")
 def ver_tarefas ():
     return listar_tarefas()
+
+
+@app.route("/criar", methods=["POST"])
+def criar():
+    titulo = request.form["titulo"]
+    criar_tarefa(titulo)
+    return redirect("/")
